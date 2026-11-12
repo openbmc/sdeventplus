@@ -193,7 +193,7 @@ class Base
      *  @param[in] name     - The name of the callback for use in error messages
      *  @param[in] source   - The sd_event_source provided by sd-event
      *  @param[in] userdata - The userdata provided by sd-event
-     *  @param[in] args...  - Extra arguments to pass to the callaback
+     *  @param[in] args...  - Extra arguments to pass to the callback
      *  @return An negative errno on error, or 0 on success
      */
     template <typename Callback, class Data, auto getter, typename... Args>
