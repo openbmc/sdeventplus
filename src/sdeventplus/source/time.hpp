@@ -2,12 +2,12 @@
 
 #include <systemd/sd-event.h>
 
-#include <function2/function2.hpp>
 #include <sdeventplus/clock.hpp>
 #include <sdeventplus/source/base.hpp>
 #include <sdeventplus/types.hpp>
 
 #include <cstdint>
+#include <functional>
 
 namespace sdeventplus
 {
@@ -33,7 +33,7 @@ class Time : public Base
     /** @brief Type used to define the accuracy of the time source */
     using Accuracy = SdEventDuration;
     /** @brief Type of the user provided callback function */
-    using Callback = fu2::unique_function<void(Time& source, TimePoint time)>;
+    using Callback = std::move_only_function<void(Time& source, TimePoint time)>;
 
     /** @brief Creates a new time event source on the provided event loop
      *         This type of source defaults to Enabled::Oneshot, and needs to be

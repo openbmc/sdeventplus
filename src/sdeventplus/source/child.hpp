@@ -2,9 +2,10 @@
 
 #include <signal.h>
 
-#include <function2/function2.hpp>
 #include <sdeventplus/source/base.hpp>
 #include <sdeventplus/types.hpp>
+
+#include <functional>
 
 namespace sdeventplus
 {
@@ -24,7 +25,7 @@ class Child : public Base
 {
   public:
     using Callback =
-        fu2::unique_function<void(Child& source, const siginfo_t* si)>;
+        std::move_only_function<void(Child& source, const siginfo_t* si)>;
 
     /** @brief Adds a new child source handler to the Event
      *         This type of source defaults to Enabled::Oneshot, and needs to be

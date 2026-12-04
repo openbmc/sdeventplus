@@ -2,7 +2,6 @@
 
 #include <systemd/sd-bus.h>
 
-#include <function2/function2.hpp>
 #include <sdeventplus/event.hpp>
 #include <sdeventplus/types.hpp>
 #include <stdplus/handle/copyable.hpp>
@@ -43,7 +42,7 @@ class BaseData;
 class Base
 {
   public:
-    using Callback = fu2::unique_function<void(Base& source)>;
+    using Callback = std::move_only_function<void(Base& source)>;
 
     Base(Base&& other) = default;
     Base& operator=(Base&& other) = default;
