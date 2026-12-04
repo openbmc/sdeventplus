@@ -2,10 +2,11 @@
 
 #include <sys/signalfd.h>
 
-#include <function2/function2.hpp>
 #include <sdeventplus/event.hpp>
 #include <sdeventplus/source/base.hpp>
 #include <sdeventplus/types.hpp>
+
+#include <functional>
 
 namespace sdeventplus
 {
@@ -25,7 +26,7 @@ class Signal : public Base
 {
   public:
     /** @brief Type of the user provided callback function */
-    using Callback = fu2::unique_function<void(
+    using Callback = std::move_only_function<void(
         Signal& source, const struct signalfd_siginfo* si)>;
 
     /** @brief Creates a new signal event source on the provided event loop

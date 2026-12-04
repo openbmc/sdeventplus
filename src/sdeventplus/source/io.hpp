@@ -2,10 +2,10 @@
 
 #include <systemd/sd-event.h>
 
-#include <function2/function2.hpp>
 #include <sdeventplus/source/base.hpp>
 
 #include <cstdint>
+#include <functional>
 #include <type_traits>
 
 namespace sdeventplus
@@ -25,7 +25,8 @@ class IOData;
 class IO : public Base
 {
   public:
-    using Callback = fu2::unique_function<void(IO&, int fd, uint32_t revents)>;
+    using Callback =
+        std::move_only_function<void(IO&, int fd, uint32_t revents)>;
 
     /** @brief Adds a new IO source handler to the Event
      *         This type of source defaults to Enabled::On, executing the

@@ -2,11 +2,11 @@
 
 #include <systemd/sd-event.h>
 
-#include <function2/function2.hpp>
 #include <sdeventplus/internal/sdevent.hpp>
 #include <sdeventplus/source/base.hpp>
 #include <sdeventplus/types.hpp>
 
+#include <functional>
 #include <type_traits>
 
 namespace sdeventplus
@@ -28,7 +28,7 @@ class EventBaseData;
 class EventBase : public Base
 {
   public:
-    using Callback = fu2::unique_function<void(EventBase& source)>;
+    using Callback = std::move_only_function<void(EventBase& source)>;
 
     /** @brief Sets the callback
      *

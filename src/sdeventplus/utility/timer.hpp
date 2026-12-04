@@ -1,12 +1,12 @@
 #pragma once
 
-#include <function2/function2.hpp>
 #include <sdeventplus/clock.hpp>
 #include <sdeventplus/event.hpp>
 #include <sdeventplus/source/time.hpp>
 #include <sdeventplus/types.hpp>
 
 #include <chrono>
+#include <functional>
 #include <optional>
 
 namespace sdeventplus
@@ -43,7 +43,7 @@ class Timer
     /** @brief Type of the user provided callback function when the
      *         timer elapses.
      */
-    using Callback = fu2::unique_function<void(Timer<Id>&)>;
+    using Callback = std::move_only_function<void(Timer<Id>&)>;
 
     /** @brief Creates a new timer on the given event loop.
      *         This timer is created enabled by default if passed an interval.
